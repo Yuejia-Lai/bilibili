@@ -1,177 +1,269 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
 
-    <groupId>cn.laiyuejia</groupId>
-    <artifactId>bilibili</artifactId>
-    <packaging>pom</packaging>
-    <version>1.0-SNAPSHOT</version>
+  <groupId>com.github.bilibili</groupId>
+  <artifactId>bilibili-main</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
 
-    <parent>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.7.8</version>
-    </parent>
+  <name>bilibili-main</name>
+  <url>http://maven.apache.org</url>
+  <modules>
+    <module>bilibili-common</module>
+    <module>bilibili-gateway</module>
+    <module>bilibili-auth</module>
+    <module>bilibili-user</module>
+    <module>bilibili-context2inject</module>
+      <module>bilibili-oss-service</module>
+      <module>bilibili-comments</module>
+  </modules>
 
+  <scm>
+    <url>https://github.com/Yuejia-Lai/bilibili</url>
+  </scm>
+
+  <developers>
+    <developer>
+      <id>01</id>
+      <name>Yuejia-Lai</name>
+<!--      <github>https://github.com/Yuejia-Lai</github>-->
+    </developer>
+
+    <developer>
+      <id>02</id>
+      <name>Orcsa-Vik</name>
+<!--      <github>https://github.com/OrcsaVik</github>-->
+    </developer>
+  </developers>
+
+  <dependencyManagement>
     <dependencies>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>mysql</groupId>
-            <artifactId>mysql-connector-java</artifactId>
-            <version>8.0.28</version>
-        </dependency>
-        <dependency>
-            <groupId>com.baomidou</groupId>
-            <artifactId>mybatis-plus-boot-starter</artifactId>
-            <version>3.4.3</version>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-devtools</artifactId>
-        </dependency>
 
-        <dependency>
-            <groupId>commons-codec</groupId>
-            <artifactId>commons-codec</artifactId>
-        </dependency>
-<!--        Json转换器-->
-        <dependency>
-            <groupId>com.alibaba</groupId>
-            <artifactId>fastjson</artifactId>
-            <version>1.2.79</version>
-        </dependency>
-<!--        JWT-->
-        <dependency>
-            <groupId>com.auth0</groupId>
-            <artifactId>java-jwt</artifactId>
-            <version>4.2.1</version>
-        </dependency>
+    <!-- Spring Boot -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-dependencies</artifactId>
+      <version>2.7.0</version> <!-- Spring Boot 2.x version -->
+      <scope>import</scope>
+      <type>pom</type>
+    </dependency>
 
-        <dependency>
-            <groupId>org.apache.rocketmq</groupId>
-            <artifactId>rocketmq-client</artifactId>
-            <version>5.0.0-PREVIEW</version>
-        </dependency>
+    <!-- Spring Cloud -->
+    <dependency>
+      <groupId>org.springframework.cloud</groupId>
+      <artifactId>spring-cloud-dependencies</artifactId>
+      <version>2021.0.3</version> <!-- Spring Cloud 2021.x (compatible with Spring Boot 2.x) -->
+      <scope>import</scope>
+      <type>pom</type>
+    </dependency>
 
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-data-redis</artifactId>
-        </dependency>
 
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-aop</artifactId>
-        </dependency>
+      <!-- SpringCloud Alibaba -->
+      <dependency>
+        <groupId>com.alibaba.cloud</groupId>
+        <artifactId>spring-cloud-alibaba-dependencies</artifactId>
+        <version>${alibaba.cloud.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
 
-        <!-- https://mvnrepository.com/artifact/com.github.tobato/fastdfs-client -->
-        <dependency>
-            <groupId>com.github.tobato</groupId>
-            <artifactId>fastdfs-client</artifactId>
-            <version>1.27.2</version>
-        </dependency>
+<!--    &lt;!&ndash; Alibaba Cloud (depending on specific services like Nacos, RocketMQ, etc.) &ndash;&gt;-->
+<!--    <dependency>-->
+<!--      <groupId>com.alibaba.cloud</groupId>-->
+<!--      <artifactId>spring-cloud-starter-alibaba</artifactId>-->
+<!--      <version>${alibaba.cloud.version}</version> &lt;!&ndash; Alibaba Cloud starter version &ndash;&gt;-->
+<!--    </dependency>-->
 
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-websocket</artifactId>
-        </dependency>
+<!--      <dependency>-->
+<!--        <groupId>com.alibaba.cloud</groupId>-->
+<!--        <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>-->
+<!--        <version>${nacos.version}</version>-->
+<!--      </dependency>-->
 
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-data-elasticsearch</artifactId>
-        </dependency>
+      <dependency>
+        <groupId>com.alibaba.cloud</groupId>
+        <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
+        <version>${alibaba.cloud.version}</version>
+      </dependency>
 
-        <dependency>
-            <groupId>org.springframework.data</groupId>
-            <artifactId>spring-data-elasticsearch</artifactId>
-            <version>4.3.4</version>
-        </dependency>
 
-        <dependency>
-            <groupId>eu.bitwalker</groupId>
-            <artifactId>UserAgentUtils</artifactId>
-            <version>1.21</version>
-        </dependency>
+      <!-- Spring Security Crypto -->
+      <dependency>
+        <groupId>org.springframework.security</groupId>
+        <artifactId>spring-security-crypto</artifactId>
+        <version>${spring.security.version}</version> <!-- Example version -->
+      </dependency>
 
-        <dependency>
-            <groupId>org.apache.mahout</groupId>
-            <artifactId>mahout-mr</artifactId>
-            <version>0.12.2</version>
-            <exclusions>
-                <exclusion>
-                    <groupId>org.slf4j</groupId>
-                    <artifactId>slf4j-api</artifactId>
-                </exclusion>
-                <exclusion>
-                    <groupId>org.slf4j</groupId>
-                    <artifactId>slf4j-jcl</artifactId>
-                </exclusion>
-                <exclusion>
-                    <groupId>org.apache.lucene</groupId>
-                    <artifactId>lucene-core</artifactId>
-                </exclusion>
-                <exclusion>
-                    <groupId>org.apache.lucene</groupId>
-                    <artifactId>lucene-analyzers-common</artifactId>
-                </exclusion>
-                <exclusion>
-                    <groupId>log4j</groupId>
-                    <artifactId>log4j</artifactId>
-                </exclusion>
-                <exclusion>
-                    <groupId>org.slf4j</groupId>
-                    <artifactId>slf4j-log4j12</artifactId>
-                </exclusion>
-                <exclusion>
-                    <artifactId>jersey-client</artifactId>
-                    <groupId>com.sun.jersey</groupId>
-                </exclusion>
-                <exclusion>
-                    <artifactId>jersey-core</artifactId>
-                    <groupId>com.sun.jersey</groupId>
-                </exclusion>
-                <exclusion>
-                    <artifactId>jersey-apache-client4</artifactId>
-                    <groupId>com.sun.jersey.contribs</groupId>
-                </exclusion>
-            </exclusions>
-        </dependency>
+      <dependency>
+        <groupId>mysql</groupId>
+        <artifactId>mysql-connector-java</artifactId>
+        <version>${mysql-connector-java.version}</version>
+      </dependency>
 
-        <dependency>
-            <groupId>org.springframework.cloud</groupId>
-            <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
-        </dependency>
+      <!-- SMS API -->
+      <dependency>
+        <groupId>com.aliyun</groupId>
+        <artifactId>dysmsapi20170525</artifactId>
+        <version>${dysmsapi.version}</version> <!-- Example version -->
+      </dependency>
+
+
+      <dependency>
+        <groupId>com.baomidou</groupId>
+        <artifactId>mybatis-plus-boot-starter</artifactId>
+        <version>${mybatis.version}</version>
+      </dependency>
+
+      <!-- Druid 数据库连接池 -->
+      <dependency>
+        <groupId>com.alibaba</groupId>
+        <artifactId>druid-spring-boot-starter</artifactId>
+        <version>${druid.version}</version>
+      </dependency>
+
+
     </dependencies>
 
 
-    <modules>
-        <module>bilibili-api</module>
-        <module>bilibili-service</module>
-        <module>bilibili-dao</module>
-    </modules>
 
-    <properties>
-        <maven.compiler.source>8</maven.compiler.source>
-        <maven.compiler.target>8</maven.compiler.target>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <elasticsearch.version>7.12.1</elasticsearch.version>
-        <spring-cloud.version>2021.0.5</spring-cloud.version>
-    </properties>
+  </dependencyManagement>
 
-    <dependencyManagement>
-        <dependencies>
-            <dependency>
-                <groupId>org.springframework.cloud</groupId>
-                <artifactId>spring-cloud-dependencies</artifactId>
-                <version>${spring-cloud.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-        </dependencies>
-    </dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+
+  <properties>
+
+<!--   common version-->
+    <spotless-maven-plugin.version>2.22.1</spotless-maven-plugin.version>
+    <!-- Spring Boot Version -->
+    <spring.boot.version>2.7.0</spring.boot.version>
+
+    <!-- Spring Cloud Version -->
+    <spring.cloud.version>2021.0.4</spring.cloud.version>
+
+    <!-- Alibaba Cloud Version -->
+    <alibaba.cloud.version>2021.0.4.0</alibaba.cloud.version>
+    <hibernate.version>5.6.10.Final</hibernate.version>
+
+    <!-- Other versions - common -->
+    <aspectjwewver.version>1.9.20</aspectjwewver.version>
+    <hutool-all.version>5.8.28</hutool-all.version>
+    <fastjson2.version>2.0.47</fastjson2.version>
+<!--    <nacos.version>2021.0.4.1</nacos.version>-->
+
+    <spring.security.version>5.7.2</spring.security.version>
+    <dysmsapi.version>2.0.24</dysmsapi.version>
+
+<!--   autu depend -->
+    <mysql-connector-java.version>8.0.29</mysql-connector-java.version>
+    <druid.version>1.2.23</druid.version>
+    <commons-pool2.version>2.11.1</commons-pool2.version>
+
+      <mybatis.version>3.4.3</mybatis.version>
+    <druid.version>1.2.23</druid.version>
+
+
+    <!-- 缓存 -->
+    <caffeine.version>3.1.8</caffeine.version>
+
+    <!-- OSS 相关 -->
+    <minio.version>8.2.1</minio.version>
+    <aliyun-sdk-oss.version>3.17.4</aliyun-sdk-oss.version>
+    <jaxb-api.version>2.3.1</jaxb-api.version>
+    <activation.version>1.1.1</activation.version>
+    <jaxb-runtime.version>2.3.3</jaxb-runtime.version>
+
+
+  </properties>
+
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <configuration>
+          <excludes>
+            <exclude>
+              <groupId>org.projectlombok</groupId>
+              <artifactId>lombok</artifactId>
+            </exclude>
+          </excludes>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>com.diffplug.spotless</groupId>
+        <artifactId>spotless-maven-plugin</artifactId>
+        <version>${spotless-maven-plugin.version}</version>
+        <configuration>
+          <java>
+            <eclipse>
+              <file>${maven.multiModuleProjectDirectory}/format/bilibili_spotless_formatter.xml</file>
+            </eclipse>
+            <licenseHeader>
+              <!-- ${maven.multiModuleProjectDirectory} 爆红属于正常，并不影响编译或者运行，忽略就好 -->
+              <file>${maven.multiModuleProjectDirectory}/copyright/copyright.txt</file>
+              <!-- ✅ 关键修复：允许在文件开头插入（即使没有 package） -->
+              <delimiter>^\s*(/\*|\*)?(\s*//\s*)?package\s+.*$</delimiter>
+            </licenseHeader>
+          </java>
+        </configuration>
+        <executions>
+          <execution>
+            <goals>
+              <goal>apply</goal>
+            </goals>
+            <phase>compile</phase>
+          </execution>
+        </executions>
+      </plugin>
+
+
+<!--      &lt;!&ndash; NEW: Checkstyle Plugin (The Police) &ndash;&gt;-->
+<!--      <plugin>-->
+<!--        <groupId>org.apache.maven.plugins</groupId>-->
+<!--        <artifactId>maven-checkstyle-plugin</artifactId>-->
+<!--        <version>3.3.1</version>-->
+<!--        <configuration>-->
+<!--          &lt;!&ndash; Use standard Sun checks, or point to your own xml file like spotless &ndash;&gt;-->
+<!--          &lt;!&ndash; Use standard Sun checks, or point to your own xml file like spotless &ndash;&gt;-->
+<!--          &lt;!&ndash; Point to the file we just created &ndash;&gt;-->
+<!--          <configLocation>${maven.multiModuleProjectDirectory}/format/checkout.xml</configLocation>-->
+<!--          <consoleOutput>true</consoleOutput>-->
+<!--          <failsOnError>true</failsOnError>-->
+<!--          <linkXRef>false</linkXRef>-->
+<!--        </configuration>-->
+<!--        <executions>-->
+<!--          <execution>-->
+<!--            <id>validate</id>-->
+<!--            <phase>validate</phase>-->
+<!--            <goals>-->
+<!--              <goal>check</goal>-->
+<!--            </goals>-->
+<!--          </execution>-->
+<!--        </executions>-->
+<!--      </plugin>-->
+    </plugins>
+  </build>
+  <!-- 添加华为云、阿里云 maven 中央仓库，提升 Jar 包下载速度 -->
+
+  <repositories>
+    <repository>
+      <id>huaweicloud</id>
+      <name>huawei</name>
+      <url>https://mirrors.huaweicloud.com/repository/maven/</url>
+    </repository>
+    <repository>
+      <id>aliyunmaven</id>
+      <name>aliyun</name>
+      <url>https://maven.aliyun.com/repository/public</url>
+    </repository>
+  </repositories>
 
 </project>
