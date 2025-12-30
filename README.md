@@ -1,102 +1,100 @@
+# Bilibili Microservices Project
 
+This project is a microservices-based application inspired by Bilibili, built primarily with Spring Boot and Spring Cloud. It aims to provide a robust and scalable platform for video sharing and community interaction.
 
-<img src="logo.jpg" style="zoom:50%;" />
+## Features
 
-<div align="center">
-<h1>bilibili(仿)</h1>
-</div>
+*   **User Management:** Registration, login, and user profile management.
+*   **Authentication & Authorization:** JWT-based authentication with a global gateway filter.
+*   **Video Services:** Upload, management, and streaming of video content.
+*   **Comment System:** Functionality for users to comment on videos.
+*   **Object Storage:** Integration with Minio and Aliyun OSS for efficient storage of media files.
+*   **Message Queue:** Asynchronous communication using RabbitMQ for event-driven processes.
+*   **Service Discovery & Configuration:** Centralized service registration and configuration management with Nacos.
+*   **API Gateway:** Unified entry point for all microservices with Spring Cloud Gateway.
 
-<div align="center">
-<b>基于 Spring Boot 的仿bilibili后端项目</b>
-</div>
+## Tech Stack
 
-<div align="center">
-<img src="https://img.shields.io/badge/Java-1.8-orange"/>
-<img src="https://img.shields.io/badge/SpringBoot-2.7.8-green"/>
-<img src="https://img.shields.io/badge/MySQL-8.0-yellowgreen"/>
-<img src="https://img.shields.io/badge/Java--JWT-4.2.1-yellow"/>
-<img src="https://img.shields.io/badge/FastJson-1.2.79-lightgrey"/>
-</div>
+This project leverages a modern and powerful tech stack to deliver a high-performance and scalable solution.
 
-<div align="center">
-<img src="https://img.shields.io/badge/-MyBatis%20Plus-red"/>
-<img src="https://img.shields.io/badge/-RocketMQ-brightgreen"/>
-<img src="https://img.shields.io/badge/-ElasticSearch-lightgrey"/>
-<img src="https://img.shields.io/badge/-Redis-blue"/>
-<img src="https://img.shields.io/badge/-FastDFS-blueviolet"/>
-<img src="https://img.shields.io/badge/-mahout-orange"/>
-</div>
+### Core Frameworks & Languages
 
+![Java](https://img.shields.io/badge/Java-8+-%23007396.svg?style=for-the-badge&logo=java&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-2.7.x-%236DB33F.svg?style=for-the-badge&logo=spring&logoColor=white)
+![Spring Cloud](https://img.shields.io/badge/Spring_Cloud-2021.x-%236DB33F.svg?style=for-the-badge&logo=spring&logoColor=white)
+![Spring Cloud Alibaba](https://img.shields.io/badge/Spring_Cloud_Alibaba-2021.x-%23FF6A00.svg?style=for-the-badge&logo=alibabacloud&logoColor=white)
 
-## 项目简介
+### Infrastructure & Services
 
-> 注意⚠️：本项目是一个纯后端项目，没有前端页面
->
-> - 之前发生的b站源码泄漏事件，我表示很遗憾，与此同时很多仿b站架构的项目如雨后春笋，甚至还掀起了一股学习go语言的热潮，也称得上是这次事件的少有的积极影响了
->
-> **作为中国国内最成功的视频网站之一，b站的网站架构，功能模块的划分，以及各种“特色功能”（弹幕系统等）非常值得学习**
+![Nacos](https://img.shields.io/badge/Nacos-2.x-%232080FF.svg?style=for-the-badge&logo=alibabacloud&logoColor=white)
+![Spring Cloud Gateway](https://img.shields.io/badge/Spring_Cloud_Gateway-2.x-%236DB33F.svg?style=for-the-badge&logo=spring&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-%234479A1.svg?style=for-the-badge&logo=mysql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-6.x-%23DC382D.svg?style=for-the-badge&logo=redis&logoColor=white)
+![RabbitMQ](https://img.shields.io/badge/RabbitMQ-3.x-%23FF6600.svg?style=for-the-badge&logo=rabbitmq&logoColor=white)
+![Minio](https://img.shields.io/badge/Minio-8.x-%23FF6A00.svg?style=for-the-badge&logo=minio&logoColor=white)
+![Aliyun OSS](https://img.shields.io/badge/Aliyun_OSS-SDK-%23FF6A00.svg?style=for-the-badge&logo=alibabacloud&logoColor=white)
 
-我作为一名个人开发者，我用自己的技术试图复现b站的后端系统，这里我也暂时将项目叫做“bilibili”
+### Libraries & Tools
 
-**’bilibili‘是一个开源的后端项目，任何企业和个人可以免费学习使用**
+![MyBatis Plus](https://img.shields.io/badge/MyBatis_Plus-3.x-%234479A1.svg?style=for-the-badge&logo=mybatis&logoColor=white)
+![Lombok](https://img.shields.io/badge/Lombok-1.18.x-%23CC0000.svg?style=for-the-badge&logo=lombok&logoColor=white)
+![Hutool](https://img.shields.io/badge/Hutool-5.x-%235CB85C.svg?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBmaWxsPSIjNUNCNTg1IiBkPSJNMTAuNzUgMTcuMjVsLTQuNS00LjVsLTQuNS00LjVsNC41LTQuNWw0LjUgNC41bC00LjUgNC41bC00LjUgNC41em02LjUtMTMuNWwtNC41IDQuNWw0LjUgNC41bC00LjUgNC41bC00LjUtNC41bC00LjUtNC41em02LjUtMTMuNWwtNC41IDQuNWw0LjUgNC41bDUuMjUtNS4yNXoiLz48L3N2Zz4=&logoColor=white)
+![Fastjson2](https://img.shields.io/badge/Fastjson2-2.x-%23007396.svg?style=for-the-badge&logo=json&logoColor=white)
+![JJWT](https://img.shields.io/badge/JJWT-0.11.x-%23000000.svg?style=for-the-badge&logo=jwt&logoColor=white)
+![OpenFeign](https://img.shields.io/badge/OpenFeign-11.x-%236DB33F.svg?style=for-the-badge&logo=spring&logoColor=white)
+![Spring Security Crypto](https://img.shields.io/badge/Spring_Security_Crypto-5.x-%236DB33F.svg?style=for-the-badge&logo=springsecurity&logoColor=white)
+![Aliyun SMS](https://img.shields.io/badge/Aliyun_SMS-SDK-%23FF6A00.svg?style=for-the-badge&logo=alibabacloud&logoColor=white)
+![Thymeleaf](https://img.shields.io/badge/Thymeleaf-3.x-%23005F0F.svg?style=for-the-badge&logo=thymeleaf&logoColor=white)
+![AspectJ](https://img.shields.io/badge/AspectJ-1.9.x-%23888888.svg?style=for-the-badge&logo=eclipse&logoColor=white)
 
-- 本项目实现了哔哩哔哩大部分核心功能：**用户（权限）**，**视频**，**弹幕**，**视频流（个性化推荐）**等
-- 用户模块运用**三种算法**（RSA，MD5，AES）实现 **JWT-Token** 登录
-- 将登录模式进一步改造成**双令牌登录（RefreshToken）**，实现**自动刷新Token**，大大提升了用户体验
-- 使用**自定义注解**以及**数据库表设计（用户表，权限表，角色表，关联表）**，设计了一套**可拓展的权限体系**，实现页面，接口，数据等层面的**精细化权限控制**
-- 使用**Redis缓存**动态相关信息，提升了**动态列表以及视频流的响应速度**与实时性，降低数据库压力
-- 使用FastDFS搭建分布式文件系统，将**视频分片**后上传下载，降低了因网络波动导致出错的概率
-- 使用RocketMQ实现**动态消息异步推送**，**视频文件信息异步存储**，提升了动态发送，视频上传的速度
-- 使用ElasticSearch实现**全文检索并且高亮搜索字段**，让用户拥有良好的搜索体验
-- 使用**Mahout推荐算法**量化用户行为，根据用户喜好进行**个性化推荐**
-- 使用**WebSocket**实现长连接，**发送实时弹幕**，进行**在线观看人数统计**
+## Getting Started
 
-- 采用前后端分离的开发模式，项目目前只有后端
-- 为了便于开发，这里从文件系统上分为了dao，service，api三个模块，并没有完全按照功能划分
-- 因为是个人开发，考虑到不会有很大流量，这里暂时没有使用分布式微服务
-- 会持续改进，后续可能考虑上线
+### Prerequisites
 
-## 项目架构图
+*   Java 8 or higher
+*   Maven 3.6+
+*   Docker (for running Nacos, MySQL, Redis, RabbitMQ, Minio)
 
-### 业务架构图
+### Installation
 
-![b站项目业务架构](b站项目业务架构.png)
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/your-username/bilibili-main.git
+    cd bilibili-main
+    ```
 
-### 技术架构图
+2.  **Set up local services (Nacos, MySQL, Redis, RabbitMQ, Minio):**
+    (Instructions for Docker Compose or manual setup would go here)
 
-![b站技术架构](b站技术架构.png)
+3.  **Build the project:**
+    ```bash
+    mvn clean install
+    ```
 
-## 项目用到的技术
+4.  **Run individual microservices:**
+    Each microservice can be run independently. For example:
+    ```bash
+    java -jar bilibili-gateway/target/bilibili-gateway-1.0-SNAPSHOT.jar
+    ```
+    Or use your IDE to run the main application class for each module.
 
-- Java 1.8
-- Spring Boot 2.x
-- MyBatis (Plus)
-- MySQL
-- Redis
-- ElasticSearch
-- RocketMQ
-- FastDFS
-- JWT
-- Mahout
-- FastJson
+## Project Structure
 
-## 项目模块说明
+The project is organized into several modules, each representing a microservice or a shared component:
 
-- `bilibili-api`：项目核心模块，提供项目对外API接口以及权限校验
-- `bilibili-service`：提供各种配置类以及工具类，拦截器等，提供服务接口（Interface）及其实现类
-- `bilibili-dao`：提供实体类对象，Repository，mapper，自定义异常，常量，自定义注解
+*   `bilibili-main`: Parent POM for managing common dependencies and build configurations.
+*   `bilibili-common`: Shared utilities, common entities, and framework components.
+*   `bilibili-gateway`: API Gateway for routing requests and handling cross-cutting concerns like authentication.
+*   `bilibili-auth`: Authentication and authorization service.
+*   `bilibili-user`: User management service.
+*   `bilibili-context2inject`: Context injection utilities (e.g., for `X-User-Id`).
+*   `bilibili-oss-service`: Object Storage Service for managing files.
+*   `bilibili-comments`: Commenting service for videos.
 
-## 如何使用本项目
+## Contributing
 
-在使用本项目前，请在MySQL中**新建‘bilibili’数据库**，然后执行sql文件夹下的sql文件，**生成对应的表**
+Contributions are welcome! Please feel free to submit pull requests or open issues.
 
-- **方法一：**
+## License
 
-下载源码，导入Idea，配置运行`bilibili-api`模块下的`BilibiliApp`即可
-
-> 注意：因为隐藏了配置文件，所以需要修改各个模块下的application.yml配置文件才可以正常启动
-
-- **方法二：**
-
-使用`java -jar` 命令运行`bilibili-api`模块下的 `bilibili-api-1.0-SNAPSHOT.jar` 即可
-
+This project is licensed under the MIT License.
